@@ -15,7 +15,7 @@ a { color: inherit; }
 .btn { display: inline-block; padding: 12px 20px; border-radius: 999px; background: var(--crema); color: #0B2256; font-size: 16px; font-weight: 750; text-decoration: none; white-space: nowrap; transition: background .2s; }
 .btn:hover { background: var(--queso); }
 
-.bar nav { display: flex; align-items: center; gap: 26px; }
+.bar nav { display: flex; align-items: center; gap: 26px; padding: 6px 6px 6px 26px; border-radius: 999px; background: #0B2256d9; }
 .bar nav a:not(.btn) { font-size: 17px; font-weight: 650; text-decoration: none; text-shadow: 0 1px 10px #0b225699; }
 .bar nav a:not(.btn):hover { text-decoration: underline; text-underline-offset: 6px; }
 .burger { display: none; pointer-events: auto; min-height: 44px; padding: 0 20px; border: 0; border-radius: 999px; background: var(--crema); color: #0B2256; font: 750 16px 'DM Sans', sans-serif; cursor: pointer; }
