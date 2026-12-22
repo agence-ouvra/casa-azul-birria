@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>La Birria — Casa Azul, restaurant mexicain à Fontainebleau</title>
+  <meta name="description" content="Le tacos birria de Casa Azul, préparé sous vos yeux : cheddar fondu, galette de maïs, bœuf effiloché, salsa verde, pico de gallo, puis trempé dans son consommé." />
+  <meta name="robots" content="noindex" />
+  <meta property="og:title" content="La Birria, Casa Azul" />
+  <meta property="og:description" content="Le tacos birria préparé sous vos yeux, au rythme du défilement." />
+  <meta name="theme-color" content="#1F5BC6" />
+  <link rel="icon" href="assets/icon-192.png" />
+  <link rel="preload" href="assets/permanent-marker.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <header class="bar">
+    <a href="#top" aria-label="Casa Azul, haut de page"><img src="assets/logo-blanc.png" alt="Casa Azul" width="62" height="56" /></a>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu" aria-label="Navigation principale">
+      <a href="https://agence-ouvra.github.io/casa-azul-site/#carte">La carte</a>
+      <a href="https://agence-ouvra.github.io/casa-azul-site/#maison">La maison</a>
+      <a href="https://agence-ouvra.github.io/casa-azul-site/#horaires">Horaires</a>
+      <a href="https://agence-ouvra.github.io/casa-azul-site/#acces">Accès</a>
+      <a class="btn" href="tel:+33160965117">Réserver au 01 60 96 51 17</a>
+    </nav>
+  </header>
+
+  <ol class="ticket" aria-label="Étapes de la recette">
+    <li data-at="1"><button>Cheddar</button></li>
+    <li data-at="2"><button>Galette de maïs</button></li>
+    <li data-at="3"><button>Fromage</button></li>
+    <li data-at="4"><button>Bœuf fondant</button></li>
+    <li data-at="5"><button>Salsa verde</button></li>
+    <li data-at="6"><button>Pico de gallo</button></li>
+    <li data-at="9"><button>Consommé</button></li>
+  </ol>
+
+  <main id="top">
+    <section class="step hero on" data-step><div>
+      <h1>Birria</h1>
+      <p>Le tacos qu’on trempe dans son bouillon. Faites défiler, on vous le prépare.</p>
+    </div></section>
+    <section class="step" data-step><div><h2>Le cheddar</h2><p>Il tombe sur la plancha, fond, puis grille jusqu’à devenir une croûte.</p></div></section>
+    <section class="step" data-step><div><h2>La galette de maïs</h2><p>Posée directement sur le cheddar. Les deux ne se quittent plus.</p></div></section>
+    <section class="step" data-step><div><h2>Le fromage</h2><p>Une deuxième couche, à l’intérieur cette fois. C’est lui qui file.</p></div></section>
+    <section class="step" data-step><div><h2>Le bœuf fondant</h2><p>Mijoté longtemps, effiloché, encore plein de son jus.</p></div></section>
+    <section class="step" data-step><div><h2>La salsa verde</h2><p>Un filet vert et acidulé pour réveiller le bœuf.</p></div></section>
+    <section class="step" data-step><div><h2>Le pico de gallo</h2><p>Tomate, oignon, coriandre. Du cru et du frais sur du fondant.</p></div></section>
+    <section class="step" data-step><div><h2>On plie</h2><p>Le cheddar grillé passe à l’extérieur. Écoutez, ça croustille.</p></div></section>
+    <section class="step" data-step><div><h2>On l’attrape</h2><p>Avec les doigts. Il n’y a pas d’autre façon de faire.</p></div></section>
+    <section class="step" data-step><div><h2>On le trempe</h2><p>Dans le consommé de bœuf, bien chaud. Comptez deux secondes.</p></div></section>
+    <section class="step last" data-step><div>
+      <h2>À vous</h2>
+      <p>Birria, 10 €. Bœuf, fromage et consommé maison, sur tortilla de maïs.</p>
+      <p class="go"><a class="btn" href="tel:+33160965117">Réserver au 01 60 96 51 17</a>
+      <a class="link" href="https://www.google.com/maps/search/?api=1&query=Casa+Azul+11+Rue+de+la+Corne+77300+Fontainebleau" target="_blank" rel="noopener">11 rue de la Corne, Fontainebleau</a></p>
+    </div></section>
+  </main>
+
+  <footer>
+    <p><b>Midi</b> du mercredi au dimanche, 12h à 14h</p>
+    <p><b>Soir</b> du mardi au samedi, 19h à 22h. Dimanche jusqu’à 21h30</p>
+    <p><a href="https://www.instagram.com/casa_azul_restaurant_/" target="_blank" rel="noopener">Instagram</a></p>
+    <p class="by">Proposition réalisée par <a href="https://agence-ouvra.fr/" target="_blank" rel="noopener">Ouvra</a></p>
+  </footer>
+  <script>
+    (() => {
+      const b = document.getElementById('burger'), m = document.getElementById('menu');
+      const set = (o) => { b.setAttribute('aria-expanded', o); m.classList.toggle('open', o); b.textContent = o ? 'Fermer' : 'Menu'; };
+      b.addEventListener('click', () => set(b.getAttribute('aria-expanded') !== 'true'));
+      m.addEventListener('click', (e) => { if (e.target.closest('a')) set(false); });
+      addEventListener('keydown', (e) => { if (e.key === 'Escape') { set(false); } });
+      document.addEventListener('click', (e) => { if (!e.target.closest('.bar')) set(false); });
+    })();
+  </script>
+  <script src="birria.js" defer></script>
+</body>
+</html>
